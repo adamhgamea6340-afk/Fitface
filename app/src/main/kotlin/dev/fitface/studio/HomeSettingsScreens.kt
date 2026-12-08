@@ -57,11 +57,15 @@ fun HomeScreen(
                 ),
         ) {
             val wide = maxWidth >= 700.dp
+
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = if (wide) 36.dp else 20.dp, vertical = 24.dp),
+                    .padding(
+                        horizontal = if (wide) 36.dp else 20.dp,
+                        vertical = 24.dp,
+                    ),
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -149,87 +153,98 @@ fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-                .widthIn(max = 840.dp)
-                .align(Alignment.CenterHorizontally)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+                .padding(padding),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) {
-                    Text("‹  ${stringResource(R.string.app_nav_home)}")
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 840.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = onBack) {
+                        Text("‹  ${stringResource(R.string.app_nav_home)}")
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.app_settings_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = stringResource(R.string.app_settings_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
 
-            GlassPanel(Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.app_settings_appearance),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.app_settings_theme),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val themes = listOf(
-                        THEME_SYSTEM to R.string.app_settings_system,
-                        THEME_LIGHT to R.string.app_settings_light,
-                        THEME_DARK to R.string.app_settings_dark,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        themes.forEach { (value, label) ->
-                            FilterChip(
-                                selected = themeMode == value,
-                                onClick = { onThemeModeChange(value) },
-                                label = { Text(stringResource(label)) },
-                            )
+                GlassPanel(Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.app_settings_appearance),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.app_settings_theme),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+
+                        val themes = listOf(
+                            THEME_SYSTEM to R.string.app_settings_system,
+                            THEME_LIGHT to R.string.app_settings_light,
+                            THEME_DARK to R.string.app_settings_dark,
+                        )
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            themes.forEach { (value, label) ->
+                                FilterChip(
+                                    selected = themeMode == value,
+                                    onClick = { onThemeModeChange(value) },
+                                    label = { Text(stringResource(label)) },
+                                )
+                            }
                         }
                     }
                 }
-            }
 
-            GlassPanel(Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.app_settings_language),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    LanguageChoice(
-                        label = stringResource(R.string.app_settings_language_system),
-                        selected = selectedLanguage == "system",
-                        onClick = { onLanguageChange("system") },
-                    )
-                    LanguageChoice(
-                        label = stringResource(R.string.app_settings_english),
-                        selected = selectedLanguage == "en",
-                        onClick = { onLanguageChange("en") },
-                    )
-                    LanguageChoice(
-                        label = stringResource(R.string.app_settings_arabic),
-                        selected = selectedLanguage == "ar",
-                        onClick = { onLanguageChange("ar") },
-                    )
-                    Text(
-                        text = stringResource(R.string.app_settings_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                GlassPanel(Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.app_settings_language),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+
+                        LanguageChoice(
+                            label = stringResource(R.string.app_settings_language_system),
+                            selected = selectedLanguage == "system",
+                            onClick = { onLanguageChange("system") },
+                        )
+
+                        LanguageChoice(
+                            label = stringResource(R.string.app_settings_english),
+                            selected = selectedLanguage == "en",
+                            onClick = { onLanguageChange("en") },
+                        )
+
+                        LanguageChoice(
+                            label = stringResource(R.string.app_settings_arabic),
+                            selected = selectedLanguage == "ar",
+                            onClick = { onLanguageChange("ar") },
+                        )
+
+                        Text(
+                            text = stringResource(R.string.app_settings_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }
@@ -246,8 +261,11 @@ private fun LanguageChoice(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (selected) MaterialTheme.colorScheme.primary.copy(alpha = .08f)
-                else MaterialTheme.colorScheme.surface.copy(alpha = .35f),
+                if (selected) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = .08f)
+                } else {
+                    MaterialTheme.colorScheme.surface.copy(alpha = .35f)
+                },
                 RoundedCornerShape(14.dp),
             )
             .padding(horizontal = 10.dp, vertical = 4.dp),
