@@ -1,3 +1,4 @@
+
 package dev.fitface.studio
 
 import androidx.compose.foundation.background
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -158,7 +160,9 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text("‹  ${stringResource(R.string.app_nav_home)}") }
+                TextButton(onClick = onBack) {
+                    Text("‹  ${stringResource(R.string.app_nav_home)}")
+                }
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.app_settings_title),
@@ -233,7 +237,11 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun LanguageChoice(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun LanguageChoice(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -269,7 +277,9 @@ private fun HomeActionCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            OutlinedButton(onClick = onClick) { Text(action) }
+            OutlinedButton(onClick = onClick) {
+                Text(action)
+            }
         }
     }
 }
