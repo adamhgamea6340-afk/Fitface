@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">FitFace Studio</string>
+    <string name="app_home_title">مساحة تصميم واجهات ساعتك</string>
+    <string name="app_home_subtitle">صمّم ونظّم وثبّت واجهات ساعة Galaxy Fit3.</string>
+    <string name="app_home_browse">استكشف واجهات الساعة</string>
+    <string name="app_home_browse_desc">تصفّح المكتبة وابدأ تصميمًا جديدًا.</string>
+    <string name="app_home_projects">مشاريعي</string>
+    <string name="app_home_projects_action">فتح المشاريع</string>
+    <string name="app_home_projects_desc">افتح تصميماتك المحفوظة وتابع تعديلها.</string>
+    <string name="app_home_settings">التفضيلات</string>
+    <string name="app_home_settings_desc">المظهر واللغة وإعدادات التطبيق.</string>
+    <string name="app_settings_title">التفضيلات</string>
+    <string name="app_settings_appearance">المظهر</string>
+    <string name="app_settings_theme">السمة</string>
+    <string name="app_settings_system">حسب النظام</string>
+    <string name="app_settings_light">فاتح</string>
+    <string name="app_settings_dark">داكن</string>
+    <string name="app_settings_language">اللغة</string>
+    <string name="app_settings_language_system">لغة الجهاز</string>
+    <string name="app_settings_english">الإنجليزية</string>
+    <string name="app_settings_arabic">العربية</string>
+    <string name="app_settings_note">تُطبّق اللغة على شاشات التطبيق المترجمة. قد تبقى بعض أسماء الواجهات المستوردة ومحتويات الساعة بلغتها الأصلية.</string>
+    <string name="app_nav_home">الرئيسية</string>
+    <string name="app_nav_library">المكتبة</string>
+    <string name="app_nav_settings">الإعدادات</string>
+    <string name="app_update_blocked_signature">تم توقيع هذا التحديث بمفتاح مختلف عن النسخة المثبتة، لذلك لن يسمح Android بتثبيته فوقها. يتطلب تثبيته إزالة التطبيق أولًا، وهذا سيحذف كل المشاريع المحفوظة على هذا الجهاز.</string>
+    <string name="app_update_blocked_permission">يحتاج Android إلى إذنك للسماح لهذا التطبيق بتثبيت تحديث.</string>
+    <string name="app_update_blocked_space">لا توجد مساحة تخزين كافية لتنزيل التحديث وتثبيته.</string>
+    <string name="app_update_blocked_not_newer">الإصدار المنشور ليس أحدث من الإصدار المثبت حاليًا.</string>
+    <string name="app_update_no_settings">لا توجد على هذا الجهاز شاشة للسماح بتثبيت التطبيقات، لذلك لا يمكن تثبيت التحديث من هنا.</string>
+</resources>
